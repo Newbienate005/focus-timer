@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+  <title>Focus Timer (mini)</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    html, body { background: transparent !important; overflow: hidden; }
+    .mini {
+      position: absolute; inset: 8px; border-radius: 50%;
+      background: var(--surface); border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgb(0 0 0 / .22);
+      cursor: grab; display: grid; place-items: center;
+    }
+    .mini:active { cursor: grabbing; }
+    .mini svg { position: absolute; inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); transform: rotate(-90deg); }
+    .mini circle { fill: none; stroke-width: 7; }
+    .mini .track { stroke: var(--surface-2); }
+    .mini .progress { stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset .25s linear, stroke .4s; }
+    .center { text-align: center; pointer-events: none; }
+    .t { font: 500 28px/1 "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+    .p { font-size: 10px; color: var(--accent); font-weight: 600; letter-spacing: .5px; text-transform: uppercase; margin-top: 4px; }
+    body.paused .t { opacity: .55; }
+  </style>
+</head>
+<body data-phase="focus">
+  <div class="mini" id="mini" title="Click to expand · drag to move · right-click for menu">
+    <svg viewBox="0 0 200 200">
+      <circle class="track" cx="100" cy="100" r="88"/>
+      <circle class="progress" id="ring" cx="100" cy="100" r="88"/>
+    </svg>
+    <div class="center">
+      <div class="t" id="t">25:00</div>
+      <div class="p" id="p">Focus</div>
+    </div>
+  </div>
+  <script src="shared.js"></script>
+  <script src="mini.js"></script>
+</body>
+</html>

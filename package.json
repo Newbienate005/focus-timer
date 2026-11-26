@@ -1,0 +1,44 @@
+{
+  "name": "focus-timer",
+  "productName": "Focus Timer",
+  "version": "1.0.0",
+  "description": "A calm Pomodoro focus timer with projects, distraction log and stats.",
+  "main": "src/main.js",
+  "author": "Focus Timer",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis portable --x64",
+    "dist:win-nowine": "electron-builder --win portable zip --x64 -c.win.signAndEditExecutable=false"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.focustimer.app",
+    "productName": "Focus Timer",
+    "files": [
+      "src/**/*",
+      "build/icon.png"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Focus Timer",
+      "artifactName": "FocusTimer-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "FocusTimer-Portable-${version}.${ext}"
+    }
+  }
+}

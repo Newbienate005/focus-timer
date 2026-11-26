@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+  <title>Got distracted</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { padding: 16px 18px; border: 1px solid var(--border); height: 100vh; }
+    .head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; -webkit-app-region: drag; }
+    .head strong { font-size: 15px; }
+    input { font-size: 15px; padding: 10px 12px !important; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .chip { border: 1px solid var(--border); background: var(--surface-2); border-radius: 999px; padding: 4px 10px; font-size: 12px; }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
+    .foot { display: flex; justify-content: space-between; margin-top: 12px; }
+    .done { color: var(--accent); font-weight: 600; }
+  </style>
+</head>
+<body data-phase="focus">
+  <div class="head"><strong>Got distracted — why?</strong><span class="subtle" id="status"></span></div>
+  <input type="text" id="reason" maxlength="30" placeholder="phone, message, idea…" autocomplete="off" spellcheck="false">
+  <div class="chips" id="chips"></div>
+  <div class="foot subtle"><span id="msg">Timer keeps running.</span><span><kbd>Enter</kbd> log · <kbd>Esc</kbd> cancel</span></div>
+  <script src="shared.js"></script>
+  <script src="distract.js"></script>
+</body>
+</html>
